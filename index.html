@@ -1,0 +1,51 @@
+---
+layout: default
+title: خانه
+permalink: /
+---
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">دانشگاه الزهرا (س) · دانشکده علوم اجتماعی و اقتصادی</span>
+    <h1>ایده‌ها را به <span>تجربه</span> تبدیل می‌کنیم.</h1>
+    <p>خانه‌ای برای یادگیری، گفت‌وگو، تجربه‌اندوزی و ساختن آینده‌ای حرفه‌ای در دنیای مدیریت و کسب‌وکار.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#events">رویدادهای انجمن</a>
+      <a class="button button-ghost" href="/about/">آشنایی با انجمن</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-card"><span>MANAGEMENT</span><strong>Think<br>Beyond.</strong><i>ALZAHRA · 2026</i></div>
+    <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+  </div>
+</section>
+<section class="stats">
+  <div><strong>یادگیری</strong><span>فراتر از کلاس درس</span></div>
+  <div><strong>ارتباط</strong><span>شبکه‌سازی و همکاری</span></div>
+  <div><strong>تجربه</strong><span>مهارت‌آموزی عملی</span></div>
+</section>
+<section class="section" id="events">
+  <div class="section-heading"><div><span class="eyebrow">WHAT'S ON</span><h2>رویدادهای انجمن</h2></div><a class="text-link" href="/events/">همه رویدادها ←</a></div>
+  <div class="card-grid">
+    {% assign sorted_events = site.events | sort: "date" | reverse %}
+    {% for item in sorted_events limit:3 %}
+    <article class="content-card">
+      {% if item.cover %}<img class="card-image" src="{{ item.cover | relative_url }}" alt="{{ item.title }}">{% else %}<div class="card-placeholder">ALZAHRA<br>MANAGEMENT</div>{% endif %}
+      <div class="card-body"><span class="tag">{{ item.status | default: "رویداد" }}</span><h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3><p>{{ item.summary }}</p><a class="text-link" href="{{ item.url | relative_url }}">جزئیات رویداد ←</a></div>
+    </article>
+    {% else %}
+    <p class="empty-note">رویدادهای جدید انجمن به‌زودی در این بخش منتشر می‌شوند.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="section-heading"><div><span class="eyebrow">LATEST STORIES</span><h2>تازه‌ترین مطالب</h2></div><a class="text-link" href="/news/">آرشیو مطالب ←</a></div>
+  <div class="news-list">
+    {% for post in site.posts limit:4 %}
+    <article class="news-row"><div class="news-date">{{ post.date | date: "%d.%m.%Y" }}</div><div><span class="tag">{{ post.category | default: "خبر" }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3></div><a class="arrow-link" href="{{ post.url | relative_url }}">←</a></article>
+    {% else %}
+    <p class="empty-note">مطالب و خبرهای انجمن به‌زودی اینجا قرار می‌گیرند.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="cta"><span class="eyebrow">BE PART OF THE COMMUNITY</span><h2>مدیریت را فقط نخوان؛ تجربه‌اش کن.</h2><p>برای آگاهی از برنامه‌ها و فعالیت‌های انجمن همراه ما باش.</p><a class="button button-light" href="/contact/">ارتباط با انجمن</a></section>

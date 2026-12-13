@@ -1,0 +1,100 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: news
+    label: اخبار و مقالات
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: عنوان
+        type: string
+        required: true
+      - name: date
+        label: تاریخ انتشار
+        type: date
+        required: true
+      - name: category
+        label: دسته‌بندی
+        type: select
+        options:
+          values: [اخبار, مقاله, اطلاعیه, گزارش]
+      - name: cover
+        label: تصویر یا پوستر
+        type: image
+      - name: lang
+        label: زبان
+        type: select
+        options:
+          values: [fa, en]
+        default: fa
+      - name: body
+        label: متن مطلب
+        type: rich-text
+
+  - name: events
+    label: رویدادها
+    type: collection
+    path: _events
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, status]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: عنوان رویداد
+        type: string
+        required: true
+      - name: date
+        label: تاریخ رویداد
+        type: date
+      - name: status
+        label: وضعیت
+        type: select
+        options:
+          values: [پیش‌رو, برگزارشده, لغوشده]
+      - name: cover
+        label: پوستر رویداد
+        type: image
+      - name: summary
+        label: توضیح کوتاه
+        type: text
+      - name: body
+        label: توضیحات و گزارش
+        type: rich-text
+
+  - name: pages
+    label: صفحات ثابت
+    type: collection
+    path: pages
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: عنوان صفحه
+        type: string
+        required: true
+      - name: permalink
+        label: نشانی صفحه
+        type: string
+      - name: lang
+        label: زبان
+        type: select
+        options:
+          values: [fa, en]
+        default: fa
+      - name: body
+        label: محتوای صفحه
+        type: rich-text
+settings:
+  content:
+    merge: true

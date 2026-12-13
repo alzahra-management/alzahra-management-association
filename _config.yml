@@ -1,0 +1,38 @@
+title: انجمن علمی مدیریت دانشگاه الزهرا
+description: وب‌سایت رسمی انجمن علمی مدیریت دانشگاه الزهرا
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: /news/:year/:month/:day/:title/
+lang: fa
+collections:
+  events:
+    output: true
+    permalink: /events/:name/
+  pages:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: article
+      lang: fa
+  - scope:
+      path: ""
+      type: "events"
+    values:
+      layout: article
+      lang: fa
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: page
+      lang: fa
+exclude:
+  - README.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock
