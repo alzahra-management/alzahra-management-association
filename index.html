@@ -1,280 +1,626 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>انجمن علمی دانشجویی مدیریت | دانشگاه الزهرا (س)</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-dark: #172554;
-            --secondary: #0d9488;
-            --accent: #d97706;
-            --bg-light: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --white: #ffffff;
-            --border: #e2e8f0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>انجمن علمی دانشجویی مدیریت | دانشگاه الزهرا (س)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f172a;
+      --secondary: #0d9488;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', sans-serif;
-            scroll-behavior: smooth;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.8;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* هدر و لوگو */
-        header {
-            background-color: var(--white);
-            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
 
-        .navbar {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        .brand-group {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .logo-frame {
-            width: 50px;
-            height: 50px;
-            border-radius: 10px;
-            background: #f1f5f9;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+    /* هدر و منو */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
 
-        .logo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      flex-wrap: wrap;
+    }
 
-        .brand-text .title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--primary);
-            display: block;
-            line-height: 1.3;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .brand-text .subtitle {
-            font-size: 0.78rem;
-            color: var(--secondary);
-            font-weight: 600;
-            display: block;
-        }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 1.2rem;
-            align-items: center;
-        }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 0.92rem;
-            transition: color 0.25s;
-        }
+    .brand-title {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+    }
 
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
 
-        .btn-join-nav {
-            background-color: var(--accent);
-            color: var(--white) !important;
-            padding: 0.5rem 1.1rem;
-            border-radius: 8px;
-            font-weight: 700 !important;
-            transition: transform 0.2s, background 0.25s !important;
-        }
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-        .btn-join-nav:hover {
-            background-color: #b45309;
-            transform: translateY(-1px);
-        }
+    .nav-menu a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
 
-        /* بخش خوش‌آمدگویی */
-        .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            text-align: center;
-            padding: 5rem 1.5rem;
-        }
+    .nav-menu a:hover {
+      color: var(--secondary);
+    }
 
-        .hero-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.2rem;
-        }
+    .nav-cta {
+      background-color: var(--accent);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700 !important;
+    }
 
-        .hero-logo-badge {
-            width: 74px;
-            height: 74px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.96);
-            padding: 6px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+    .nav-cta:hover {
+      background-color: #b45309;
+    }
 
-        .hero-logo-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
+    /* بخش خوش‌آمدگویی */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+      color: #ffffff;
+      padding: 72px 0;
+      text-align: center;
+    }
 
-        .badge-uni {
-            background: rgba(255, 255, 255, 0.14);
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(255,255,255,0.22);
-        }
+    .hero-logo {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      background-color: #ffffff;
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-            font-weight: 800;
-        }
+    .hero-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-        .hero p {
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            color: #e2e8f0;
-            font-size: 1.02rem;
-        }
+    .hero-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 14px;
+    }
 
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
+    .hero h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 0.82rem 1.9rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.25s;
-            font-size: 0.98rem;
-        }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
 
-        .btn-primary {
-            background-color: var(--accent);
-            color: var(--white);
-        }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-        .btn-primary:hover {
-            background-color: #b45309;
-            transform: translateY(-2px);
-        }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
 
-        .btn-outline {
-            background-color: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255,255,255,0.65);
-        }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--primary);
-        }
+    .btn-gold {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
 
-        /* بخش‌ها */
-        section {
-            max-width: 1180px;
-            margin: 4.5rem auto;
-            padding: 0 1.5rem;
-        }
+    .btn-gold:hover {
+      background-color: #b45309;
+    }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 2.8rem;
-        }
+    .btn-light-outline {
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
 
-        .section-title {
-            font-size: 1.75rem;
-            color: var(--primary);
-            margin-bottom: 0.35rem;
-            font-weight: 800;
-        }
+    .btn-light-outline:hover {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
 
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-        }
+    /* بخش‌های اصلی */
+    section {
+      padding: 68px 0;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 1.75rem;
-        }
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
 
-        /* کارت‌های پست */
-        .post-card {
-            background: var(--white);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.25s, box-shadow 0.25s;
-            border: 1px solid var(--border);
-        }
+    .section-head h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
 
-        .post-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.08);
-        }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
 
-        .post-body {
-            padding: 1.55rem;
-        }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
 
-        .post-meta {
-            display: flex;
-            justify-content: space-between;
-            align
+    /* کارت‌های پست */
+    .post-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .post-content {
+      padding: 22px;
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .post-tag {
+      background-color: #ccfbf1;
+      color: var(--secondary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .post-date {
+      color: var(--muted);
+    }
+
+    .post-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .post-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      text-align: justify;
+    }
+
+    .post-foot {
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      padding: 12px 22px;
+    }
+
+    .post-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* کارت‌های معرفی کتاب */
+    .book-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--secondary);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .book-topic {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .book-card h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .book-author {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .book-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      text-align: justify;
+    }
+
+    .book-takeaway {
+      font-size: 0.83rem;
+      color: #334155;
+      background-color: var(--surface-alt);
+      border-right: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    /* بنر عضویت */
+    .join-box {
+      background: linear-gradient(135deg, var(--secondary) 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(13, 148, 136, 0.22);
+    }
+
+    .join-box h2 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .join-box p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: #f0fdfa;
+    }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: #0f766e;
+    }
+
+    /* درباره انجمن */
+    .about-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      text-align: justify;
+    }
+
+    /* فوتر */
+    footer {
+      background-color: var(--primary-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 44px 20px;
+      margin-top: 40px;
+    }
+
+    footer h3 {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .socials a {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .socials a:hover {
+      background-color: var(--secondary);
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 {
+        font-size: 1.65rem;
+      }
+
+      .nav-menu {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="logo-box">
+          <img src="Gemini_Generated_Image_6kz9qs6kz9qs6kz9.png" alt="لوگوی انجمن علمی مدیریت" />
+        </span>
+        <span>
+          <span class="brand-title">انجمن علمی مدیریت</span>
+          <span class="brand-sub">دانشکده علوم اجتماعی و اقتصادی | دانشگاه الزهرا (س)</span>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#posts">پست‌ها</a></li>
+        <li><a href="#books">معرفی کتاب</a></li>
+        <li><a href="#about">درباره انجمن</a></li>
+        <li><a href="#contact">ارتباط با ما</a></li>
+        <li><a href="https://forms.gle/mLqjmReHUwnyFtsa9" target="_blank" rel="noopener noreferrer" class="nav-cta">عضویت نوورودها</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-logo">
+        <img src="Gemini_Generated_Image_6kz9qs6kz9qs6kz9.png" alt="لوگوی انجمن علمی مدیریت" />
+      </div>
+      <div class="hero-pill">انجمن علمی دانشجویی | دانشگاه الزهرا (س)</div>
+      <h1>انجمن علمی دانشجویی مدیریت</h1>
+      <p>پایگاه اطلاع‌رسانی، انتشار یادداشت و رویداد، معرفی منابع مدیریتی و ثبت‌نام اعضای جدید در دانشکده علوم اجتماعی و اقتصادی دانشگاه الزهرا (س)</p>
+      <div class="hero-actions">
+        <a href="https://forms.gle/mLqjmReHUwnyFtsa9" target="_blank" rel="noopener noreferrer" class="btn btn-gold">فرم عضویت نوورودها</a>
+        <a href="#posts" class="btn btn-light-outline">مشاهده تازه‌ترین پست‌ها</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="container">
+      <div class="section-head">
+        <h2>تازه‌ترین پست‌ها و رویدادها</h2>
+        <p>اطلاعیه‌ها، یادداشت‌ها و برنامه‌های انجمن علمی مدیریت</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="post-card">
+          <div class="post-content">
+            <div class="post-top">
+              <span class="post-tag">فراخوان عضویت</span>
+              <span class="post-date">آذر ۱۴۰۵</span>
+            </div>
+            <h3>ثبت‌نام دانشجویان نوورود در انجمن علمی مدیریت</h3>
+            <p>از دانشجویان علاقه‌مند در گرایش‌های مدیریت دعوت می‌شود برای آشنایی با کمیته‌ها و ثبت‌نام اولیه، فرم عضویت را تکمیل کنند.</p>
+          </div>
+          <div class="post-foot">
+            <a href="https://forms.gle/mLqjmReHUwnyFtsa9" target="_blank" rel="noopener noreferrer" class="post-link">تکمیل فرم عضویت ←</a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-content">
+            <div class="post-top">
+              <span class="post-tag">یادداشت علمی</span>
+              <span class="post-date">آذر ۱۴۰۵</span>
+            </div>
+            <h3>تحلیل داده و تصمیم‌گیری در سازمان‌های امروز</h3>
+            <p>مروری کوتاه بر نقش داده‌محوری و ابزارهای نوین تحلیلی در بهبود کیفیت تصمیم‌سازی‌های مدیریتی.</p>
+          </div>
+          <div class="post-foot">
+            <a href="#contact" class="post-link">راه‌های ارتباط با انجمن ←</a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-content">
+            <div class="post-top">
+              <span class="post-tag">کارگاه مهارتی</span>
+              <span class="post-date">آذر ۱۴۰۵</span>
+            </div>
+            <h3>مهارت‌های ارتباطی و مذاکره در فضای حرفه‌ای</h3>
+            <p>آشنایی با اصول مذاکره سازنده، ارائه مؤثر و کار تیمی ویژه دانشجویان دانشکده علوم اجتماعی و اقتصادی.</p>
+          </div>
+          <div class="post-foot">
+            <a href="#contact" class="post-link">اطلاعات بیشتر ←</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="container">
+      <div class="section-head">
+        <h2>معرفی کتاب‌های منتخب</h2>
+        <p>گزیده کتاب‌های کاربردی برای مطالعه و پژوهش در حوزه مدیریت</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="book-card">
+          <div>
+            <span class="book-topic">رهبری و سازمان</span>
+            <h3>از خوب به عالی</h3>
+            <div class="book-author">جیم کالینز</div>
+            <p>بررسی ویژگی‌های رهبران و ساختارهایی که سازمان‌ها را از سطح معمولی به عملکرد پایدار و برجسته می‌رسانند.</p>
+          </div>
+          <div class="book-takeaway">مناسب برای درک اصول رهبری، فرهنگ سازمانی و تمرکز بر نقاط قوت.</div>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <span class="book-topic">استراتژی</span>
+            <h3>استراتژی اقیانوس آبی</h3>
+            <div class="book-author">چان کیم و رنه مابورنیا</div>
+            <p>چگونگی ایجاد فضای رقابتی تازه و خلق ارزش متمایز به‌جای درگیر شدن در رقابت‌های فرسایشی بازار.</p>
+          </div>
+          <div class="book-takeaway">مناسب برای تحلیل استراتژیک و نوآوری در مدل کسب‌وکار.</div>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <span class="book-topic">تصمیم‌گیری</span>
+            <h3>تفکر، سریع و کند</h3>
+            <div class="book-author">دنیل کانمن</div>
+            <p>بررسی شیوه کارکرد ذهن در قضاوت و تصمیم‌گیری و شناخت خطاهای رایج شناختی در موقعیت‌های مختلف.</p>
+          </div>
+          <div class="book-takeaway">مناسب برای تقویت دقت تحلیلی در تصمیم‌گیری‌های مدیریتی و فردی.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="container">
+      <div class="join-box">
+        <h2>عضویت در انجمن علمی مدیریت</h2>
+        <p>برای پیوستن به جمع دانشجویان فعال انجمن و دریافت اطلاعات برنامه‌ها و کمیته‌ها، از طریق دکمه زیر وارد گوگل فرم شوید.</p>
+        <a href="https://forms.gle/mLqjmReHUwnyFtsa9" target="_blank" rel="noopener noreferrer" class="btn btn-white">ورود به فرم عضویت نوورودها</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>درباره انجمن علمی مدیریت</h2>
+        <p>دانشگاه الزهرا (س) — دانشکده علوم اجتماعی و اقتصادی</p>
+      </div>
+      <div class="about-box">
+        <p>انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س) با هدف ارتقای دانش کاربردی و مهارتی دانشجویان، ایجاد ارتباط مؤثر میان مباحث علمی و فضای واقعی کسب‌وکار، برگزاری نشست‌ها و کارگاه‌های آموزشی، معرفی منابع معتبر و فراهم‌سازی بستر همکاری دانشجویی فعالیت می‌کند.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <h3>انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س)</h3>
+      <p>تهران، میدان شیخ بهایی، ده ونک، دانشگاه الزهرا (س)، دانشکده علوم اجتماعی و اقتصادی</p>
+      <div class="socials">
+        <a href="#">تلگرام</a>
+        <a href="#">اینستاگرام</a>
+        <a href="alzahra.management.association@gmail.com">ایمیل</a>
+      </div>
+      <p style="font-size: 0.84rem;">© تمامی حقوق برای انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س) محفوظ است.</p>
+    </div>
+  </footer>
+
+</body>
 </html>
