@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انجمن علمی دانشجویی مدیریت | دانشگاه الزهرا (س)</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #1e3a8a;      /* آبی سرمه‌ای رسمی دانشگاهی */
+            --primary-dark: #172554;
+            --secondary: #0d9488;    /* سبز فیروزه‌ای */
+            --accent: #d97706;       /* طلایی/کهربایی برای دکمه‌های مهم */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* منوی بالای سایت */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            display: block;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.3rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-join-nav {
+            background-color: var(--accent);
+            color: var(--white) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700 !important;
+            transition: transform 0.2s, background 0.3s !important;
+        }
+
+        .btn-join-nav:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* بخش اصلی (Hero) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5.5rem 1.5rem;
+        }
+
+        .badge-uni {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 2.2rem auto;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* بخش‌های عمومی */
+        section {
+            max-width: 1150px;
+            margin: 4.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* کارت‌های پست و اخبار هفتگی */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .post-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .post-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .post-body {
+            padding: 1.6rem;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.82rem;
+        }
+
+        .post-tag {
+            background: #ccfbf1;
+            color: var(--secondary);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .post-date {
+            color: var(--text-muted);
+        }
+
+        .post-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .post-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .post-footer {
+            padding: 1rem 1.6rem;
+            background: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* بخش معرفی کتاب */
+        .book-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.6rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-author {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        /* باکس فراخوان عضویت */
+        .join-banner {
+            background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+            color: var(--white);
+            border-radius: 18px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.2);
+        }
+
+        .join-banner h2 {
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .join-banner p {
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            color: #f0fdfa;
+        }
+
+        /* بخش درباره ما و آمار برای ارائه به دانشگاه */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* فوتر */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            margin-top: 5rem;
+        }
+
+        footer h3 {
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .social-links {
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--white);
+            background: rgba(255,255,255,0.1);
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- منوی بالا -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                انجمن علمی مدیریت
+                <span>دانشکده علوم اجتماعی و اقتصادی | دانشگاه الزهرا (س)</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#posts">تازه‌ترین پست‌ها</a></li>
+                <li><a href="#books">معرفی کتاب</a></li>
+                <li><a href="#about">درباره انجمن</a></li>
+                <li><a href="#contact">ارتباط با ما</a></li>
+                <li><a href="#join" class="btn-join-nav">عضویت در انجمن</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بخش خوش‌آمدگویی -->
+    <div class="hero">
+        <div class="badge-uni">معاونت فرهنگی و اجتماعی دانشگاه الزهرا (س)</div>
+        <h1>انجمن علمی دانشجویی مدیریت</h1>
+        <p>مرجع تخصصی آموزش، پژوهش، معرفی منابع مدیریتی و برگزاری رویدادهای علمی-مهارتی ویژه دانشجویان دانشکده علوم اجتماعی و اقتصادی</p>
+        <div class="hero-buttons">
+            <a href="#join" class="btn btn-primary">ثبت‌نام و عضویت در انجمن</a>
+            <a href="#posts" class="btn btn-outline">مطالعه آخرین پست‌ها و اخبار</a>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- بخش ۱: پست‌های هفتگی و اخبار (قابل به‌روزرسانی آسان) -->
+    <!-- ========================================== -->
+    <section id="posts">
+        <div class="section-header">
+            <h2 class="section-title">تازه‌ترین پست‌ها و رویدادها</h2>
+            <p class="section-subtitle">گزارش برنامه‌ها، یادداشت‌های تحلیلی و فراخوان‌های هفتگی انجمن</p>
+        </div>
+
+        <div class="grid">
+            <!-- شروع پست شماره ۱ -->
+            <article class="post-card">
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span class="post-tag">فراخوان جدید</span>
+                        <span class="post-date">آذر ۱۴۰۵</span>
+                    </div>
+                    <h3>آغاز عضوگیری جدید انجمن علمی مدیریت در نیم‌سال تحصیلی</h3>
+                    <p>از تمامی دانشجویان علاقه‌مند در گرایش‌های مدیریت بازرگانی، صنعتی، مالی و دولتی دعوت می‌شود جهت همکاری در کمیته‌های آموزش، پژوهش، نشریه و روابط عمومی ثبت‌نام نمایند.</p>
+                </div>
+                <div class="post-footer">
+                    <a href="#join" class="read-more">تکمیل فرم عضویت ←</a>
+                </div>
+            </article>
+            <!-- پایان پست شماره ۱ -->
+
+            <!-- شروع پست شماره ۲ -->
+            <article class="post-card">
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span class="post-tag">یادداشت مدیریتی</span>
+                        <span class="post-date">آذر ۱۴۰۵</span>
+                    </div>
+                    <h3>نقش هوش مصنوعی در تحول تصمیم‌گیری‌های استراتژیک</h3>
+                    <p>در دنیای امروز، مدیران دیگر تنها بر اساس شهود تصمیم نمی‌گیرند. در این یادداشت بررسی می‌کنیم که چگونه ابزارهای تحلیل داده به مزیت رقابتی سازمان‌ها تبدیل شده‌اند.</p>
+                </div>
+                <div class="post-footer">
+                    <a href="#contact" class="read-more">مشاهده در کانال انجمن ←</a>
+                </div>
+            </article>
+            <!-- پایان پست شماره ۲ -->
+
+            <!-- شروع پست شماره ۳ -->
+            <article class="post-card">
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span class="post-tag">کارگاه آموزشی</span>
+                        <span class="post-date">آذر ۱۴۰۵</span>
+                    </div>
+                    <h3>کارگاه جامع اصول مذاکره و زبان بدن در محیط کار</h3>
+                    <p>با حضور اساتید برجسته حوزه رفتار سازمانی و مذاکره تجاری. ویژه دانشجویان دانشگاه الزهرا (س) همراه با اعطای گواهی معتبر پایان دوره.</p>
+                </div>
+                <div class="post-footer">
+                    <a href="#contact" class="read-more">اطلاعات ثبت‌نام ←</a>
+                </div>
+            </article>
+            <!-- پایان پست شماره ۳ -->
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- بخش ۲: معرفی کتاب‌های برتر مدیریت -->
+    <!-- ========================================== -->
+    <section id="books">
+        <div class="section-header">
+            <h2 class="section-title">کتابخانه و معرفی کتاب</h2>
+            <p class="section-subtitle">گزیده‌ای از برترین منابع مدیریتی، کسب‌وکار و توسعه فردی به انتخاب شورای علمی</p>
+        </div>
+
+        <div class="grid">
+            <div class="book-card">
+                <div>
+                    <h3>از خوب به عالی (Good to Great)</h3>
+                    <div class="book-author">نویسنده: جیم کالینز</div>
+                    <p>چرا برخی شرکت‌ها جهش می‌کنند و به موفقیت پایدار می‌رسند اما سایرین درجا می‌زنند؟ حاصل ۵ سال پژوهش دقیق درباره رهبری سطح ۵ و فرهنگ سازمانی.</p>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div>
+                    <h3>استراتژی اقیانوس آبی</h3>
+                    <div class="book-author">نویسندگان: چان کیم و رنه مابورنیا</div>
+                    <p>چگونه به جای رقابت خونین در بازارهای اشباع‌شده، فضای بازار بی‌رقیب خلق کنیم و رقابت را بی‌معنا سازیم. اثری ضروری برای دانشجویان مدیریت بازرگانی.</p>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div>
+                    <h3>تفکر، سریع و کند</h3>
+                    <div class="book-author">نویسنده: دنیل کانمن (برنده نوبل اقتصاد)</div>
+                    <p>بررسی دو سیستم ذهنی انسان در تصمیم‌گیری و خطاهای شناختی که مدیران و مصرف‌کنندگان در بازار و سازمان مرتکب می‌شوند.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- بخش ۳: دکمه و بخش اختصاصی عضویت -->
+    <!-- ========================================== -->
+    <section id="join">
+        <div class="join-banner">
+            <h2>به خانواده انجمن علمی مدیریت بپیوندید!</h2>
+            <p>اگر به دنبال کسب تجربه اجرایی، ارتقای رزومه علمی، مشارکت در نشریه و ارتباط نزدیک با اساتید و فضای کسب‌وکار هستید، همین حالا فرم عضویت را تکمیل کنید.</p>
+            <!-- لینک گوگل فرم خود را به جای # قرار دهید -->
+            <a href="https://forms.google.com" target="_blank" class="btn btn-primary" style="background: #ffffff; color: #0f766e;">ورود به فرم ثبت‌نام عضویت</a>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- بخش ۴: درباره انجمن (مناسب ارائه به دانشگاه) -->
+    <!-- ========================================== -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title">درباره انجمن علمی مدیریت دانشگاه الزهرا (س)</h2>
+            <p class="section-subtitle">رسالت، چشم‌انداز و دستاوردهای علمی دانشجویی</p>
+        </div>
+        <div style="background: #fff; padding: 2.2rem; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); text-align: justify;">
+            <p>
+                انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س) تحت نظارت معاونت فرهنگی و اجتماعی دانشگاه، با هدف ایجاد پل ارتباطی میان آموزش‌های آکادمیک و نیازهای واقعی بازار کار فعالیت می‌کند. ما با برگزاری کارگاه‌های مهارت‌افزایی، نشست‌های تخصصی با مدیران صنعت، بازدیدهای علمی، انتشار نشریه تخصصی و معرفی منابع معتبر، بستر رشد علمی و حرفه‌ای دانشجویان را فراهم می‌آوریم.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">+۴</div>
+                <div>گرایش تخصصی مدیریت</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">هفتگی</div>
+                <div>انتشار محتوا و معرفی کتاب</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">۱۰۰٪</div>
+                <div>فعالیت دانشجویی و پژوهش‌محور</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر و ارتباط با ما -->
+    <footer id="contact">
+        <h3>انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س)</h3>
+        <p>تهران، میدان شیخ بهایی، ده ونک، دانشگاه الزهرا (س)، دانشکده علوم اجتماعی و اقتصادی</p>
+        <div class="social-links">
+            <a href="#">کانال تلگرام انجمن</a>
+            <a href="#">صفحه اینستاگرام</a>
+            <a href="#">کانال ایتا / بله</a>
+            <a href="mailto:management@alzahra.ac.ir">ایمیل رسمی انجمن</a>
+        </div>
+        <p style="font-size: 0.85rem; margin-top: 2rem;">© تمامی حقوق برای انجمن علمی دانشجویی مدیریت دانشگاه الزهرا (س) محفوظ است.</p>
+    </footer>
+
+</body>
+</html>
