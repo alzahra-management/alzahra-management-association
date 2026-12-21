@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+    <title>انجمن علمی مدیریت دانشگاه الزهرا</title>
+    <link href="https://alzahra-management.github.io/alzahra-management-association/feed.xml" rel="self" />
+    <link href="https://alzahra-management.github.io/alzahra-management-association" />
+    <updated>۱۹۷۰-۰۱-۰۱T۰۳:۳۰:۰۰+۰۳:۳۰</updated>
+    <author>
+        <name>انجمن علمی مدیریت دانشگاه الزهرا</name>
+    </author>
+    <id>https://alzahra-management.github.io/alzahra-management-association</id>
+
+</feed>

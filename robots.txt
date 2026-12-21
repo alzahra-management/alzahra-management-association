@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://alzahra-management.github.io/alzahra-management-association/sitemap.xml
